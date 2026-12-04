@@ -1,0 +1,27 @@
+build/view.asset.php
+  s_c06083f6be0414::t_db0f2a42cf4d05 1
+build/view.js
+  s_c06083f6be0414::t_b459e01ed4e0e4 1
+src/shared/mount-soup-dom.js
+  s_c06083f6be0414::t_6ce5510e53831e 95-110
+src/shared/mount-soup-dom.test.js
+  s_c06083f6be0414::t_7b1e4241e513a6 8,268-287
+src/view.js
+  s_c06083f6be0414::t_c513c7eb92d2d5 9,359
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "91b04350bdfd8b25b67c6d639919322feac21471",
+  "prompts": {},
+  "sessions": {
+    "s_c06083f6be0414": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5ea4c3a-3f04-4201-af56-ce537515fe47",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicholas Eymann <nicholas@cooperbold.com>"
+    }
+  }
+}
