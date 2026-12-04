@@ -6,7 +6,7 @@
  * React on every page with a logo strip.
  */
 
-import { mountSoupDom } from './shared/mount-soup-dom';
+import { cloneLogoForSlide, mountSoupDom } from './shared/mount-soup-dom';
 
 const mounted = new WeakMap();
 const carouselGroups = new WeakSet();
@@ -356,7 +356,7 @@ function mountCarouselReference( refContainer, groupId ) {
 			if ( ! item || slide.children.length ) {
 				return;
 			}
-			slide.appendChild( item.cloneNode( true ) );
+			slide.appendChild( cloneLogoForSlide( item ) );
 		} );
 
 		const filled = slides.filter(
