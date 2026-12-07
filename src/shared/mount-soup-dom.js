@@ -93,6 +93,22 @@ function createLogoItem( logo, { alignBy, halfGap, eager }, link ) {
 }
 
 /**
+ * Copy a logo from the hidden reference strip into its carousel slide.
+ *
+ * The slide (li.splide__slide) is already the item, and Splide marks the list
+ * role="presentation", so a role="listitem" on the copy has no list parent and
+ * screen readers flag it. Drop the role from the copy.
+ *
+ * @param {Element} item Logo item from the reference strip.
+ * @return {Element} Copy without the listitem role.
+ */
+export function cloneLogoForSlide( item ) {
+	const copy = item.cloneNode( true );
+	copy.removeAttribute( 'role' );
+	return copy;
+}
+
+/**
  * Mount a normalized logo row inside a container and keep it in sync with the engine.
  *
  * @param {HTMLElement} container            Mount node (its children are replaced).

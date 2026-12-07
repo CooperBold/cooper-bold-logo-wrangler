@@ -4,7 +4,7 @@ Tags: logo, logos, partners, brands, block
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,9 @@ There is no built-in limit. Add as many logos as your collection or block needs;
 2. Frontend — eight logo files of different shapes and padding, balanced into one even strip.
 
 == Changelog ==
+
+= 1.5.5 =
+* Accessibility: logos copied into carousel slides no longer carry role="listitem", so screen readers and accessibility checkers no longer report list items outside a list
 
 = 1.5.4 =
 * Removes the 1.2.x shortcode and class-name support added in 1.5.3. The one site that needed it now keeps those names in its own code, so the plugin registers only [logo_wrangler] again

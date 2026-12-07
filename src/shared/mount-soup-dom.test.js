@@ -5,7 +5,7 @@
 import fs from 'fs';
 import path from 'path';
 
-import { mountSoupDom } from './mount-soup-dom';
+import { cloneLogoForSlide, mountSoupDom } from './mount-soup-dom';
 import { SOUP_LOADING_CLASS } from './soup-loading';
 
 jest.mock(
@@ -263,5 +263,25 @@ describe( 'frontend bundle stays React-free', () => {
 		expect( source ).not.toMatch(
 			/from\s+'\.\/(shared\/)?(to-lw-props|logo-soup-lifecycle)'/
 		);
+	} );
+} );
+
+describe( 'cloneLogoForSlide', () => {
+	it( 'drops role=listitem from the copy and keeps the logo', () => {
+		const item = document.createElement( 'span' );
+		item.setAttribute( 'role', 'listitem' );
+		item.style.padding = '14px';
+		const img = document.createElement( 'img' );
+		img.setAttribute( 'alt', 'Exacom logo' );
+		item.appendChild( img );
+
+		const copy = cloneLogoForSlide( item );
+
+		expect( copy.hasAttribute( 'role' ) ).toBe( false );
+		expect( copy.style.padding ).toBe( '14px' );
+		expect( copy.querySelector( 'img' ).getAttribute( 'alt' ) ).toBe(
+			'Exacom logo'
+		);
+		expect( item.getAttribute( 'role' ) ).toBe( 'listitem' );
 	} );
 } );
