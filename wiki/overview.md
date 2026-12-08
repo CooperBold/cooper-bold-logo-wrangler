@@ -4,9 +4,9 @@ type: overview
 summary: What Cooper Bold Logo Wrangler is, who it's for, where it runs, and its release state.
 status: active
 created: 2026-10-19
-updated: 2026-11-23
-last_verified: 2026-11-23
-sources: [README.md, readme.txt, AGENTS.md, AI_SESSION_MEMORY.md, AI_RUNBOOK.md, "https://app.notion.com/p/37afb6901a688069a9ebef05fe326252", "WP.org review email thread (Cooper Bold inbox, 2026-06-26 → 2026-10-30)", docs/rapidsos-upgrade-from-1.2.sh, "commits a5bc12b, 3b97d49, 403645d, ffe7d04, ea9794d, 7e5876d, 161fd9d, 2afd46e, cf0bc6c"]
+updated: 2026-12-08
+last_verified: 2026-12-08
+sources: [README.md, readme.txt, AGENTS.md, AI_SESSION_MEMORY.md, AI_RUNBOOK.md, "https://app.notion.com/p/37afb6901a688069a9ebef05fe326252", "WP.org review email thread (Cooper Bold inbox, 2026-06-26 → 2026-10-30)", docs/rapidsos-upgrade-from-1.2.sh, "commits a5bc12b, 3b97d49, 403645d, ffe7d04, ea9794d, 7e5876d, 161fd9d, 2afd46e, cf0bc6c, 91b0435, 93ec2fb, fd9929d"]
 tags: [overview]
 ---
 
@@ -38,7 +38,7 @@ A free WordPress plugin that makes a row of mixed partner logos look balanced. I
 | RapidSOS production | rapidsos.com | Cloudways DB push from staging *(per the RapidSOS repo audit; not checked here)* |
 | WordPress.org directory | slug `cooper-bold-logo-wrangler` (approved 2026-10-30) | `.github/workflows/deploy.yml` on `v*` tags; `.github/workflows/update-listing.yml` on `readme.txt` / `assets/` pushes to `main` |
 
-Release state (2026-11-23): `main` is at **1.5.2** (`ea9794d` + `7e5876d`). 1.5.2 re-adds the `_cb_logo_soup_*` read fallback so collections saved by 1.2.x still render after updating to 1.4.0–1.5.1; the script in `docs/rapidsos-upgrade-from-1.2.sh` covers the in-content / CSS renames a 1.2.x site still needs ([[rapidsos-site]]). **1.5.0 is live on WordPress.org** since 2026-11-23 (deployed by the `v1.5.0` tag → `.github/workflows/deploy.yml` after the 2026-10-30 SVN approval); 1.5.1 swapped the directory assets for Cooper Bold branding, and 1.5.2 + the `7e5876d` follow-ups are built and verified but not uploaded. Sources: `readme.txt` Stable tag and changelog, commit `403645d`, [[wporg-review-thread]].
+Release state (2026-12-08): `main` is at **1.5.5** (`93ec2fb` + `fd9929d`). 1.5.5 drops `role="listitem"` from logos copied into carousel slides (PR #5, `91b0435`); axe had flagged `aria-required-parent` on every visible slide because Splide's list is `role="presentation"` ([[carousel-and-splide]]). **`v1.5.5` tag** is on origin, so `deploy.yml` ran and WP.org now serves 1.5.5. `main` is now empty of un-uploaded releases; the 1.2.x read fallback in 1.5.2 ([[rapidsos-site]]) still ships. Sources: `readme.txt` Stable tag and changelog, commit `403645d`, [[wporg-review-thread]].
 
 RapidSOS staging ran **1.2.11** under the old `cooper-bold-logo-soup` slug as of 2026-08-13 (RapidSOS repo `wiki/sources/site-code-audit-2026-08-13.md`). Moving it to 1.3.x is a slug change, not a drop-in; see [[gotchas]].
 

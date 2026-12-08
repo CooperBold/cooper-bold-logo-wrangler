@@ -4,8 +4,8 @@ type: overview
 summary: Append-only history of wiki changes. Older entries are not strictly date-ordered.
 status: active
 created: 2026-06-12
-updated: 2026-11-24
-last_verified: 2026-11-24
+updated: 2026-12-08
+last_verified: 2026-12-08
 sources: []
 tags: [meta]
 ---
@@ -264,3 +264,14 @@ No new decisions. The merge fast-forwarded `main`; `git status` is clean.
 ## [2026-11-25] session | Checkout synced; wiki brought up to 1.5.4
 
 Finished a stalled nightly rebase on this Mac and pushed (`44e5873`). [[0007-coopbolo-prefix]] and [[wporg-review-thread]] no longer say 1.5.2 is unreleased; 1.5.4 is live per the WP.org API. Added a gotcha: the listing workflow fails on release merges because the tag isn't out yet, which is harmless.
+
+## [2026-12-08] update | 1.5.5 released; wiki brought up to date
+
+Two commits in the 24-hour window, both on `main` and both about release **1.5.5**:
+
+- **`93ec2fb chore(release): 1.5.5`** (2026-12-07 11:00 MST): version bump in 8 files — `cooper-bold-logo-wrangler.php` (`Version` header + `COOPBOLO_VERSION`), `package.json`, `src/block/block.json`, `build/block/block.json`, `build/index.{js,asset.php}`, `package-lock.json`, and `readme.txt` (Stable tag + new `= 1.5.5 =` changelog line: "Accessibility: logos copied into carousel slides no longer carry role=\"listitem\", so screen readers and accessibility checkers no longer report list items outside a list").
+- **`fd9929d Merge pull request #5 from CooperBold/fix/carousel-listitem-role`** (2026-12-07 11:04 MST): merge of `91b0435 fix(carousel): drop role=listitem from logos copied into slides` (the actual code change, written 2026-12-04). New exported `cloneLogoForSlide()` helper in `src/shared/mount-soup-dom.js` — clones the reference-strip item then `removeAttribute('role')` so the copy stops claiming `role="listitem"` inside Splide's `role="presentation"` list. `view.js` now calls `cloneLogoForSlide(item)` in `mountCarouselReference` (was `item.cloneNode(true)`). Grid layouts are unchanged: the reference row keeps `div[role=list] > span[role=listitem]`; only the carousel copy drops the role. New Jest test `cloneLogoForSlide` in `src/shared/mount-soup-dom.test.js`. `v1.5.5` tag exists on origin (`5761e9f` → `fd9929d`), so WP.org was updated by `deploy.yml` ([[wordpress-org-submission]]).
+
+This corrects the stale claim that `main` was at 1.5.2 — it had already moved through 1.5.3 and 1.5.4 (the 1.2.x shortcode/class restoration then its removal — see the 2026-11-24 entries above) and is now at 1.5.5. Nothing in `docs/`, `AI_SESSION_MEMORY.md`, or `AI_RUNBOOK.md` was touched in the window; the prior 2026-11-25 close-out still describes the 1.5.4 reality, which is now superseded by 1.5.5.
+
+**Pages updated:** [[index]] (Must-know now says 1.5.5 is live on WP.org and `main` is at 1.5.5), [[overview]] (release state 1.5.5), [[wordpress-plugin]] (Version 1.5.5; 1.5.5 is the last upload), [[carousel-and-splide]] (new "Accessibility in carousel slides" section under "The `logo-slider-slide` class and the RapidSOS snippet"), [[wporg-review-thread]] (timeline row for 1.5.5 + corrected "Notes for the next upload" WP.org version line).

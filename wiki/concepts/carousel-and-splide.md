@@ -4,10 +4,10 @@ type: concept
 summary: How layout="carousel" works with Bricks Nested Sliders, the RapidSOS autoscroll snippet, and the bundled Splide.
 status: active
 created: 2026-10-19
-updated: 2026-11-10
-last_verified: 2026-11-10
-sources: [includes/class-coopbolo-renderer.php, includes/class-coopbolo-assets.php, src/view.js, src/shared/mount-soup-dom.js, readme.txt, lib/splide/README.md, docs/RAPIDSOS-DEPLOY.md, "commits b65550b, 2ebd174, 096d507, 1f7112d, 403645d"]
-tags: [carousel, splide, bricks, rapidsos]
+updated: 2026-12-08
+last_verified: 2026-12-08
+sources: [includes/class-coopbolo-renderer.php, includes/class-coopbolo-assets.php, src/view.js, src/shared/mount-soup-dom.js, src/shared/mount-soup-dom.test.js, readme.txt, lib/splide/README.md, docs/RAPIDSOS-DEPLOY.md, "commits b65550b, 2ebd174, 096d507, 1f7112d, 403645d, 91b0435, 93ec2fb, fd9929d"]
+tags: [carousel, splide, bricks, rapidsos, accessibility]
 ---
 
 # Carousel layout and Splide
@@ -32,6 +32,20 @@ Slides carry `logo-slider-slide` because RapidSOS's footer snippet `rapidsos-log
 - 1.2.6–1.2.7: defer to the snippet; never call `splide.refresh()` while it runs (it caused a mid-scroll jump).
 - 1.2.8–1.2.9: the plugin owns init when there is no snippet; requiring the actual script element, not just the global flag, fixed false deferrals.
 - 1.2.11: mount Splide right after logos are distributed instead of waiting for every image to decode (multi-second delay on big collections).
+
+## Accessibility in carousel slides (1.5.5)
+
+The hidden reference strip is `div[role=list] > span[role=listitem] > [a >] img` so theme CSS targets `role="listitem"`. Splide, however, wraps every slide in `role="presentation"` and tells screen readers the carousel is a generic list — it is **not** a list. Cloning the reference items wholesale (`item.cloneNode(true)`) copied `role="listitem"` into that list, where it had no list parent and axe flagged `aria-required-parent` on every visible slide. PR #5 (commit `91b0435`, 2026-12-04; merged into `main` 2026-12-07 as `fd9929d`) adds a tiny helper:
+
+```js
+export function cloneLogoForSlide( item ) {
+    const copy = item.cloneNode( true );
+    copy.removeAttribute( 'role' );
+    return copy;
+}
+```
+
+`view.js`'s `mountCarouselReference` calls `cloneLogoForSlide(item)` instead of `item.cloneNode(true)`. Grid (`layout="strip"`) and collection preview are unchanged: the reference row keeps `role="listitem"`; only the carousel copy drops it. Jest test `cloneLogoForSlide` in `src/shared/mount-soup-dom.test.js` asserts the copy has no `role`, still carries the inline padding, still has the `img` child with its `alt`, and does not mutate the original. The change shipped in 1.5.5 ([[wordpress-plugin]]).
 
 ## Splide handle resolution
 
