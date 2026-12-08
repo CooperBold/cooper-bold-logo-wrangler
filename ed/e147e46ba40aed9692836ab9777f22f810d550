@@ -1,0 +1,24 @@
+wiki/concepts/carousel-and-splide.md
+  h_4e91bfaac52dbc 7-10,36-49
+wiki/entities/wordpress-plugin.md
+  h_4e91bfaac52dbc 6-7,11,22
+wiki/index.md
+  h_4e91bfaac52dbc 7-9,17,62
+wiki/log.md
+  h_4e91bfaac52dbc 7-8,267-277
+wiki/overview.md
+  h_4e91bfaac52dbc 7-9,41
+wiki/sources/wporg-review-thread.md
+  h_4e91bfaac52dbc 7-9,40,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ede147e46ba40aed9692836ab9777f22f810d550",
+  "prompts": {},
+  "humans": {
+    "h_4e91bfaac52dbc": {
+      "author": "Nicholas Eymann <nicholas@cooperbold.com>"
+    }
+  }
+}
