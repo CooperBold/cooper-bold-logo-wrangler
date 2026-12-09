@@ -524,5 +524,17 @@
     },
     "namespace": "cooper-bold-logo-wrangler-wp-plugin",
     "timestamp": 1795689067.9422069
+  },
+  {
+    "id": "local_1796812264830",
+    "text": "Wiki update: 1.5.5 released; wiki brought up to date (2026-12-08)",
+    "metadata": {
+      "type": "wiki_log",
+      "date": "2026-12-08",
+      "verb": "update",
+      "source": "maintain_all_simplemem"
+    },
+    "namespace": "cooper-bold-logo-wrangler-wp-plugin",
+    "timestamp": 1796812264.8300428
   }
 ]
