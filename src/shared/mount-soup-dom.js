@@ -95,7 +95,7 @@ function createLogoItem( logo, { alignBy, halfGap, eager }, link ) {
 /**
  * Copy a logo from the hidden reference strip into its carousel slide.
  *
- * The slide (li.splide__slide) is already the item, and Splide marks the list
+ * The slide (div.splide__slide) is already the item, and Splide marks the list
  * role="presentation", so a role="listitem" on the copy has no list parent and
  * screen readers flag it. Drop the role from the copy.
  *

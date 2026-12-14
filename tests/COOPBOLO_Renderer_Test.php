@@ -286,6 +286,28 @@ final class COOPBOLO_Renderer_Test extends TestCase {
 		$this->assertStringContainsString( 'splide__list', $html );
 	}
 
+	public function test_render_carousel_uses_div_slides_not_list_items(): void {
+		// Splide puts role="group" on each slide, and that role is not allowed on li.
+		foreach ( array( 'full', 'slides' ) as $wrapper ) {
+			$html = $this->renderer->render(
+				array(
+					'layout'  => 'carousel',
+					'wrapper' => $wrapper,
+					'logos'   => array(
+						array(
+							'url' => 'https://example.com/a.png',
+							'alt' => 'A',
+						),
+					),
+				)
+			);
+
+			$this->assertStringContainsString( '<div class="splide__slide', $html, $wrapper );
+			$this->assertStringNotContainsString( '<li', $html, $wrapper );
+			$this->assertStringNotContainsString( '<ul', $html, $wrapper );
+		}
+	}
+
 	public function test_render_carousel_slides_wrapper_outputs_fragments(): void {
 		$html = $this->renderer->render(
 			array(
