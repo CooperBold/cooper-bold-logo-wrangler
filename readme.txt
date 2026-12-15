@@ -4,7 +4,7 @@ Tags: logo, logos, partners, brands, block
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.5
+Stable tag: 1.5.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,9 @@ There is no built-in limit. Add as many logos as your collection or block needs;
 2. Frontend — eight logo files of different shapes and padding, balanced into one even strip.
 
 == Changelog ==
+
+= 1.5.6 =
+* Accessibility: carousel slides are now div elements instead of list items. Splide gives each slide role="group", which is not allowed on a list item, so accessibility checkers and the PageSpeed Agentic Browsing audit flagged every slide
 
 = 1.5.5 =
 * Accessibility: logos copied into carousel slides no longer carry role="listitem", so screen readers and accessibility checkers no longer report list items outside a list
