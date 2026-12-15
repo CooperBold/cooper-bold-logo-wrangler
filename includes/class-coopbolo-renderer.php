@@ -341,6 +341,10 @@ final class COOPBOLO_Renderer {
 	 * Uses a hidden reference strip for cross-logo normalization, then distributes
 	 * each normalized logo into its own splide__slide (see view.js).
 	 *
+	 * The list and slides are divs, not ul/li: Splide gives each slide
+	 * role="group" + aria-roledescription="slide", and "group" is not an allowed
+	 * role on li (axe aria-allowed-role, Lighthouse Agentic Browsing).
+	 *
 	 * @param array<string, mixed> $attrs              Sanitized attributes.
 	 * @param string               $wrapper_attributes Optional pre-built wrapper attributes.
 	 * @return string
@@ -355,7 +359,7 @@ final class COOPBOLO_Renderer {
 
 		foreach ( array_keys( $attrs['logos'] ) as $index ) {
 			$slide_html .= sprintf(
-				'<li class="splide__slide logo-slider-slide cb-lw-slide" data-cb-lw-slide="%1$d" data-cb-lw-carousel="%2$s" aria-label="%3$s"></li>',
+				'<div class="splide__slide logo-slider-slide cb-lw-slide" data-cb-lw-slide="%1$d" data-cb-lw-carousel="%2$s" aria-label="%3$s"></div>',
 				(int) $index,
 				esc_attr( $group_id ),
 				esc_attr( $attrs['logos'][ $index ]['alt'] ?? __( 'Logo', 'cooper-bold-logo-wrangler' ) )
@@ -413,7 +417,7 @@ final class COOPBOLO_Renderer {
 		}
 
 		return sprintf(
-			'<div %1$s>%2$s<div class="splide__track"><ul class="splide__list">%3$s</ul></div></div>',
+			'<div %1$s>%2$s<div class="splide__track"><div class="splide__list">%3$s</div></div></div>',
 			$outer_attributes,
 			$ref_host,
 			$slide_html
