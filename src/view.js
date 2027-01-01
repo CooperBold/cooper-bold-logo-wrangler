@@ -7,6 +7,10 @@
  */
 
 import { cloneLogoForSlide, mountSoupDom } from './shared/mount-soup-dom';
+import {
+	autoscrollOptions,
+	prefersReducedMotion,
+} from './shared/autoscroll-options';
 
 const mounted = new WeakMap();
 const carouselGroups = new WeakSet();
@@ -618,12 +622,13 @@ function maybeInitStandaloneSplide( carouselRoot ) {
 	};
 
 	if ( extensions && extensions.AutoScroll ) {
-		options.autoScroll = {
-			speed: standaloneAutoscrollSpeed(),
-			pauseOnHover: false,
-			pauseOnFocus: false,
-			autoStart: true,
-		};
+		const autoScroll = autoscrollOptions(
+			standaloneAutoscrollSpeed(),
+			prefersReducedMotion()
+		);
+		if ( autoScroll ) {
+			options.autoScroll = autoScroll;
+		}
 	}
 
 	carouselRoot.dataset[ AUTOSCROLL_MARKER ] = '1';
